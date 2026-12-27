@@ -125,7 +125,7 @@ Este roadmap foi projetado especificamente para execução incremental por **mod
 
 ---
 
-### [ ] `T07` — Motor Matemático Parte 1: Cálculo Mensal Híbrido, Renormalização e Grupos
+### [x] `T07` — Motor Matemático Parte 1: Cálculo Mensal Híbrido, Renormalização e Grupos
 - **Dependências:** `T02`, `T05`
 - **Spec de referência:** `docs/CALCULATION_SPEC.md` (Seções 1, 2, 3, 6 e 7 — Casos G1 a G4)
 - **Arquivos a criar:** `src/domain/calculator.ts`, `src/domain/__tests__/calculator.test.ts`
@@ -526,3 +526,4 @@ Ideias mapeadas para versões futuras (`v1.1+`):
 - [2026-12-27] `T04` concluída — `src/data/ipcaCatalog.ts` (72 itens com correspondência exata 1:1 com `docs/IBGE_API_AND_CATALOG.md`, tags de busca e helpers `getCatalogItemById`/`getCatalogItemsByGroup`) e `src/data/starterProfiles.ts` (6 perfis de onboarding + `getItemIdsForStarterProfiles`), validados por `src/data/__tests__/ipcaCatalog.test.ts`. Próximas tarefas desbloqueadas: `T05` e `T06`.
 - [2026-12-27] `T05` concluída (Fase 1 concluída!) — `src/utils/periods.ts`, `src/utils/formatters.ts` (independente de ICU, compatível com Hermes Android e Node) e `src/utils/ibgeParser.ts`, validados por `src/domain/__tests__/utils.test.ts`. Próxima fase desbloqueada: Fase 2 (`T06`, `T07`).
 - [2026-12-27] `T06` concluída — `src/domain/localityResolver.ts` (`resolveIpcaLocality`) implementado e validado com 6 testes cobrindo `N7` (`exact`/`state_proxy`), `N6` (`exact`/`state_proxy`), `national_fallback` e `national_manual`. Próxima tarefa desbloqueada: `T07`.
+- [2026-12-27] `T07` concluída — `src/domain/calculator.ts` (`getItemRawWeight`, `resolveItemMonthlyVariation`, `calculateMonthlyPersonalIpca`, helpers `buildPriceLogKey`/`buildIbgeVariationKey`) validado com os Golden Cases G1–G4 e casos de borda em `src/domain/__tests__/calculator.test.ts`. Próxima tarefa desbloqueada: `T08`.
