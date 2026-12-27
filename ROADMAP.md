@@ -37,7 +37,7 @@ Este roadmap foi projetado especificamente para execução incremental por **mod
 
 ---
 
-### [ ] `T02` — Contratos TypeScript de Domínio e API do IBGE
+### [x] `T02` — Contratos TypeScript de Domínio e API do IBGE
 - **Dependências:** `T01`
 - **Spec de referência:** `docs/DATABASE_SCHEMA.md` (Seção 3), `docs/IBGE_API_AND_CATALOG.md` (Seção 1)
 - **Arquivos a criar:** `src/types/domain.ts`, `src/types/ibge.ts`
@@ -521,3 +521,4 @@ Ideias mapeadas para versões futuras (`v1.1+`):
 > Formato sugerido: `- [YYYY-MM-DD] TXX concluída — observações curtas para a próxima tarefa.`
 
 - [2026-12-27] `T01` concluída — Expo SDK 58 (`expo@58.1.5`, `react@19.3.0`, `react-native@0.88.2`), `typescript@6.x` fixado por compatibilidade com `ts-jest`, alias `@/*` configurado apontando para `./src/*` em `tsconfig.json` (sem `baseUrl`, padrão TS 6) e `jest.config.js`. Próximas tarefas desbloqueadas: `T02` e `T05`.
+- [2026-12-27] `T02` concluída — Contratos estritos criados em `src/types/domain.ts` e `src/types/ibge.ts` (zero `any`), incluindo tipos auxiliares `BrazilState`, `StarterProfile`, `Municipality` e `SyncMetadata`. Próximas tarefas desbloqueadas: `T03`, `T05` e `T09`.
