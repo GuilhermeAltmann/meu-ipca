@@ -10,7 +10,7 @@ Este roadmap foi projetado especificamente para execução incremental por **mod
 
 | Fase | Foco | Tarefas | Status |
 | :---: | :--- | :---: | :---: |
-| **1** | Bootstrap Expo/Android, Tipagem e Catálogo de 72 Itens | `T01` – `T05` | Em andamento |
+| **1** | Bootstrap Expo/Android, Tipagem e Catálogo de 72 Itens | `T01` – `T05` | Concluída |
 | **2** | Domínio Puro e Motor Matemático (100% testado) | `T06` – `T08` | Pendente |
 | **3** | Banco de Dados Local SQLite (Offline-First) | `T09` – `T13` | Pendente |
 | **4** | Cliente API IBGE v3, Sincronização e Store Zustand | `T14` – `T16` | Pendente |
@@ -84,7 +84,7 @@ Este roadmap foi projetado especificamente para execução incremental por **mod
 
 ---
 
-### [ ] `T05` — Utilitários Puros (Períodos, Formatadores pt-BR e Parser IBGE)
+### [x] `T05` — Utilitários Puros (Períodos, Formatadores pt-BR e Parser IBGE)
 - **Dependências:** `T01`
 - **Spec de referência:** `docs/IBGE_API_AND_CATALOG.md` (Seção 1.1), `docs/CALCULATION_SPEC.md` (Seção 5), `GEMINI.md` (Seção 7)
 - **Arquivos a criar:** `src/utils/periods.ts`, `src/utils/formatters.ts`, `src/utils/ibgeParser.ts`, `src/domain/__tests__/utils.test.ts`
@@ -524,3 +524,4 @@ Ideias mapeadas para versões futuras (`v1.1+`):
 - [2026-12-27] `T02` concluída — Contratos estritos criados em `src/types/domain.ts` e `src/types/ibge.ts` (zero `any`), incluindo tipos auxiliares `BrazilState`, `StarterProfile`, `Municipality` e `SyncMetadata`. Próximas tarefas desbloqueadas: `T03`, `T05` e `T09`.
 - [2026-12-27] `T03` concluída — `src/data/brazilStates.ts` (27 UFs, 16 áreas oficiais IBGE: 10 `N7` + 6 `N6`, capitais + cidades extras offline) e `src/data/ipcaGroups.ts` (`IPCA_GENERAL_CODE = '7169'`, 9 grupos oficiais + `getIpcaGroupById`), validados por `src/data/__tests__/brazilStatesAndGroups.test.ts`. Próximas tarefas desbloqueadas: `T04` e `T06`.
 - [2026-12-27] `T04` concluída — `src/data/ipcaCatalog.ts` (72 itens com correspondência exata 1:1 com `docs/IBGE_API_AND_CATALOG.md`, tags de busca e helpers `getCatalogItemById`/`getCatalogItemsByGroup`) e `src/data/starterProfiles.ts` (6 perfis de onboarding + `getItemIdsForStarterProfiles`), validados por `src/data/__tests__/ipcaCatalog.test.ts`. Próximas tarefas desbloqueadas: `T05` e `T06`.
+- [2026-12-27] `T05` concluída (Fase 1 concluída!) — `src/utils/periods.ts`, `src/utils/formatters.ts` (independente de ICU, compatível com Hermes Android e Node) e `src/utils/ibgeParser.ts`, validados por `src/domain/__tests__/utils.test.ts`. Próxima fase desbloqueada: Fase 2 (`T06`, `T07`).
