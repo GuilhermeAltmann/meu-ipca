@@ -12,7 +12,7 @@ Este roadmap foi projetado especificamente para execução incremental por **mod
 | :---: | :--- | :---: | :---: |
 | **1** | Bootstrap Expo/Android, Tipagem e Catálogo de 72 Itens | `T01` – `T05` | Concluída |
 | **2** | Domínio Puro e Motor Matemático (100% testado) | `T06` – `T08` | Concluída |
-| **3** | Banco de Dados Local SQLite (Offline-First) | `T09` – `T13` | Pendente |
+| **3** | Banco de Dados Local SQLite (Offline-First) | `T09` – `T13` | Em andamento |
 | **4** | Cliente API IBGE v3, Sincronização e Store Zustand | `T14` – `T16` | Pendente |
 | **5** | Design System, Navegação e Onboarding (UF/Cidade + Cesta) | `T17` – `T21` | Pendente |
 | **6** | Telas Principais (Dashboard, Cesta, Catálogo, Preços, Histórico) | `T22` – `T27` | Pendente |
@@ -159,7 +159,7 @@ Este roadmap foi projetado especificamente para execução incremental por **mod
 
 ## Fase 3 — Persistência Local SQLite (Offline-First)
 
-### [ ] `T09` — Cliente SQLite e Migrações Versionadas (v1)
+### [x] `T09` — Cliente SQLite e Migrações Versionadas (v1)
 - **Dependências:** `T01`, `T02`
 - **Spec de referência:** `docs/DATABASE_SCHEMA.md` (Seções 1 e 2)
 - **Arquivos a criar:** `src/db/client.ts`, `src/db/migrations.ts`
@@ -528,3 +528,4 @@ Ideias mapeadas para versões futuras (`v1.1+`):
 - [2026-12-27] `T06` concluída — `src/domain/localityResolver.ts` (`resolveIpcaLocality`) implementado e validado com 6 testes cobrindo `N7` (`exact`/`state_proxy`), `N6` (`exact`/`state_proxy`), `national_fallback` e `national_manual`. Próxima tarefa desbloqueada: `T07`.
 - [2026-12-27] `T07` concluída — `src/domain/calculator.ts` (`getItemRawWeight`, `resolveItemMonthlyVariation`, `calculateMonthlyPersonalIpca`, helpers `buildPriceLogKey`/`buildIbgeVariationKey`) validado com os Golden Cases G1–G4 e casos de borda em `src/domain/__tests__/calculator.test.ts`. Próxima tarefa desbloqueada: `T08`.
 - [2026-12-27] `T08` concluída (Fase 2 concluída!) — `calculateAccumulatedRate` (composição geométrica) e `calculatePersonalSeries` (YTD + 12M pessoal/local/nacional) adicionados em `src/domain/calculator.ts` e validados com o Golden Case G5 (`2.5049%`) + testes de lacunas. Próxima fase desbloqueada: Fase 3 (`T09` — SQLite).
+- [2026-12-27] `T09` concluída — `src/db/client.ts` (singleton `getDatabase()` com `PRAGMA foreign_keys = ON`) e `src/db/migrations.ts` (`MIGRATION_V1_SQL` com as 6 tabelas + índices e `PRAGMA user_version = 1` idempotente), validados por `src/db/__tests__/migrations.test.ts`. Próximas tarefas desbloqueadas: `T10`, `T11`, `T12` e `T13`.
