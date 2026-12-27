@@ -203,7 +203,7 @@ Este roadmap foi projetado especificamente para execução incremental por **mod
 
 ---
 
-### [ ] `T12` — Repositório de Preços Próprios do Usuário (`priceLogRepository.ts`)
+### [x] `T12` — Repositório de Preços Próprios do Usuário (`priceLogRepository.ts`)
 - **Dependências:** `T09`
 - **Spec de referência:** `docs/DATABASE_SCHEMA.md` (tabela `user_price_logs`)
 - **Arquivos a criar:** `src/db/repositories/priceLogRepository.ts`
@@ -531,3 +531,4 @@ Ideias mapeadas para versões futuras (`v1.1+`):
 - [2026-12-27] `T09` concluída — `src/db/client.ts` (singleton `getDatabase()` com `PRAGMA foreign_keys = ON`) e `src/db/migrations.ts` (`MIGRATION_V1_SQL` com as 6 tabelas + índices e `PRAGMA user_version = 1` idempotente), validados por `src/db/__tests__/migrations.test.ts`. Próximas tarefas desbloqueadas: `T10`, `T11`, `T12` e `T13`.
 - [2026-12-27] `T10` concluída — `src/db/repositories/profileRepository.ts` (`getUserProfile`, `upsertUserProfile`, `updateWeightMode`, `markOnboardingCompleted`) e `src/db/repositories/municipalityRepository.ts` (`getMunicipalitiesByUf`, `saveMunicipalitiesForUf`, `searchMunicipalitiesByUf`) implementados com mapeamento `INTEGER (0/1) <-> boolean` e busca normalizada sem acentos. Próxima tarefa: `T11`.
 - [2026-12-27] `T11` concluída — `src/db/repositories/basketRepository.ts` implementado com todas as operações CRUD da cesta (`getAllBasketItems`, `getActiveBasketItems`, `getBasketItemById`, `upsertBasketItems`, `addCatalogItemToBasket` com `ON CONFLICT(catalog_item_id)` reativando itens pausados, `addCustomItemToBasket`, `updateBasketItemWeights`, `setBasketItemActive`, `deleteBasketItem`). Próxima tarefa: `T12`.
+- [2026-12-27] `T12` concluída — `src/db/repositories/priceLogRepository.ts` implementado (`getAllPriceLogs`, `getPriceLogsForItem`, `getPriceLogsByPeriods`, `upsertPriceLog`, `upsertPriceLogs`, `deletePriceLog`) com validação de período `YYYYMM` e `priceBrl > 0`. Próxima tarefa: `T13`.
