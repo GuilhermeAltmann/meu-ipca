@@ -12,7 +12,7 @@ Este roadmap foi projetado especificamente para execução incremental por **mod
 | :---: | :--- | :---: | :---: |
 | **1** | Bootstrap Expo/Android, Tipagem e Catálogo de 72 Itens | `T01` – `T05` | Concluída |
 | **2** | Domínio Puro e Motor Matemático (100% testado) | `T06` – `T08` | Concluída |
-| **3** | Banco de Dados Local SQLite (Offline-First) | `T09` – `T13` | Em andamento |
+| **3** | Banco de Dados Local SQLite (Offline-First) | `T09` – `T13` | Concluída |
 | **4** | Cliente API IBGE v3, Sincronização e Store Zustand | `T14` – `T16` | Pendente |
 | **5** | Design System, Navegação e Onboarding (UF/Cidade + Cesta) | `T17` – `T21` | Pendente |
 | **6** | Telas Principais (Dashboard, Cesta, Catálogo, Preços, Histórico) | `T22` – `T27` | Pendente |
@@ -217,7 +217,7 @@ Este roadmap foi projetado especificamente para execução incremental por **mod
 
 ---
 
-### [ ] `T13` — Repositórios de Cache IBGE e Metadados de Sync
+### [x] `T13` — Repositórios de Cache IBGE e Metadados de Sync
 - **Dependências:** `T09`
 - **Spec de referência:** `docs/DATABASE_SCHEMA.md` (tabelas `ibge_observations` e `sync_metadata`)
 - **Arquivos a criar:** `src/db/repositories/ibgeCacheRepository.ts`, `src/db/repositories/syncRepository.ts`
@@ -532,3 +532,4 @@ Ideias mapeadas para versões futuras (`v1.1+`):
 - [2026-12-27] `T10` concluída — `src/db/repositories/profileRepository.ts` (`getUserProfile`, `upsertUserProfile`, `updateWeightMode`, `markOnboardingCompleted`) e `src/db/repositories/municipalityRepository.ts` (`getMunicipalitiesByUf`, `saveMunicipalitiesForUf`, `searchMunicipalitiesByUf`) implementados com mapeamento `INTEGER (0/1) <-> boolean` e busca normalizada sem acentos. Próxima tarefa: `T11`.
 - [2026-12-27] `T11` concluída — `src/db/repositories/basketRepository.ts` implementado com todas as operações CRUD da cesta (`getAllBasketItems`, `getActiveBasketItems`, `getBasketItemById`, `upsertBasketItems`, `addCatalogItemToBasket` com `ON CONFLICT(catalog_item_id)` reativando itens pausados, `addCustomItemToBasket`, `updateBasketItemWeights`, `setBasketItemActive`, `deleteBasketItem`). Próxima tarefa: `T12`.
 - [2026-12-27] `T12` concluída — `src/db/repositories/priceLogRepository.ts` implementado (`getAllPriceLogs`, `getPriceLogsForItem`, `getPriceLogsByPeriods`, `upsertPriceLog`, `upsertPriceLogs`, `deletePriceLog`) com validação de período `YYYYMM` e `priceBrl > 0`. Próxima tarefa: `T13`.
+- [2026-12-27] `T13` concluída (Fase 3 concluída!) — `src/db/repositories/ibgeCacheRepository.ts` (`saveIbgeObservations` em transação única, `getIbgeObservations`, `getLatestAvailableCachedPeriod`, `getAvailableCachedPeriods`, `clearIbgeCache`) e `src/db/repositories/syncRepository.ts` (`getSyncMetadata`, `upsertSyncMetadata`, `deleteSyncMetadata`, `clearSyncMetadata`) implementados. Próxima fase desbloqueada: Fase 4 (`T14` — Cliente HTTP IBGE v3).
