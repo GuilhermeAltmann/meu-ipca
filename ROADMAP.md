@@ -173,7 +173,7 @@ Este roadmap foi projetado especificamente para execução incremental por **mod
 
 ---
 
-### [ ] `T10` — Repositórios de Perfil do Usuário e Cache de Municípios
+### [x] `T10` — Repositórios de Perfil do Usuário e Cache de Municípios
 - **Dependências:** `T09`
 - **Spec de referência:** `docs/DATABASE_SCHEMA.md` (tabelas `user_profile` e `municipalities_cache`)
 - **Arquivos a criar:** `src/db/repositories/profileRepository.ts`, `src/db/repositories/municipalityRepository.ts`
@@ -529,3 +529,4 @@ Ideias mapeadas para versões futuras (`v1.1+`):
 - [2026-12-27] `T07` concluída — `src/domain/calculator.ts` (`getItemRawWeight`, `resolveItemMonthlyVariation`, `calculateMonthlyPersonalIpca`, helpers `buildPriceLogKey`/`buildIbgeVariationKey`) validado com os Golden Cases G1–G4 e casos de borda em `src/domain/__tests__/calculator.test.ts`. Próxima tarefa desbloqueada: `T08`.
 - [2026-12-27] `T08` concluída (Fase 2 concluída!) — `calculateAccumulatedRate` (composição geométrica) e `calculatePersonalSeries` (YTD + 12M pessoal/local/nacional) adicionados em `src/domain/calculator.ts` e validados com o Golden Case G5 (`2.5049%`) + testes de lacunas. Próxima fase desbloqueada: Fase 3 (`T09` — SQLite).
 - [2026-12-27] `T09` concluída — `src/db/client.ts` (singleton `getDatabase()` com `PRAGMA foreign_keys = ON`) e `src/db/migrations.ts` (`MIGRATION_V1_SQL` com as 6 tabelas + índices e `PRAGMA user_version = 1` idempotente), validados por `src/db/__tests__/migrations.test.ts`. Próximas tarefas desbloqueadas: `T10`, `T11`, `T12` e `T13`.
+- [2026-12-27] `T10` concluída — `src/db/repositories/profileRepository.ts` (`getUserProfile`, `upsertUserProfile`, `updateWeightMode`, `markOnboardingCompleted`) e `src/db/repositories/municipalityRepository.ts` (`getMunicipalitiesByUf`, `saveMunicipalitiesForUf`, `searchMunicipalitiesByUf`) implementados com mapeamento `INTEGER (0/1) <-> boolean` e busca normalizada sem acentos. Próxima tarefa: `T11`.
