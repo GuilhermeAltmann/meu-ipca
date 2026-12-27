@@ -68,7 +68,7 @@ Este roadmap foi projetado especificamente para execução incremental por **mod
 
 ---
 
-### [ ] `T04` — Catálogo Curado de 72 Itens Reais do IPCA e Perfis de Onboarding
+### [x] `T04` — Catálogo Curado de 72 Itens Reais do IPCA e Perfis de Onboarding
 - **Dependências:** `T02`, `T03`
 - **Spec de referência:** `docs/IBGE_API_AND_CATALOG.md` (Seções 4 e 5)
 - **Arquivos a criar:** `src/data/ipcaCatalog.ts`, `src/data/starterProfiles.ts`, `src/data/__tests__/ipcaCatalog.test.ts`
@@ -523,3 +523,4 @@ Ideias mapeadas para versões futuras (`v1.1+`):
 - [2026-12-27] `T01` concluída — Expo SDK 58 (`expo@58.1.5`, `react@19.3.0`, `react-native@0.88.2`), `typescript@6.x` fixado por compatibilidade com `ts-jest`, alias `@/*` configurado apontando para `./src/*` em `tsconfig.json` (sem `baseUrl`, padrão TS 6) e `jest.config.js`. Próximas tarefas desbloqueadas: `T02` e `T05`.
 - [2026-12-27] `T02` concluída — Contratos estritos criados em `src/types/domain.ts` e `src/types/ibge.ts` (zero `any`), incluindo tipos auxiliares `BrazilState`, `StarterProfile`, `Municipality` e `SyncMetadata`. Próximas tarefas desbloqueadas: `T03`, `T05` e `T09`.
 - [2026-12-27] `T03` concluída — `src/data/brazilStates.ts` (27 UFs, 16 áreas oficiais IBGE: 10 `N7` + 6 `N6`, capitais + cidades extras offline) e `src/data/ipcaGroups.ts` (`IPCA_GENERAL_CODE = '7169'`, 9 grupos oficiais + `getIpcaGroupById`), validados por `src/data/__tests__/brazilStatesAndGroups.test.ts`. Próximas tarefas desbloqueadas: `T04` e `T06`.
+- [2026-12-27] `T04` concluída — `src/data/ipcaCatalog.ts` (72 itens com correspondência exata 1:1 com `docs/IBGE_API_AND_CATALOG.md`, tags de busca e helpers `getCatalogItemById`/`getCatalogItemsByGroup`) e `src/data/starterProfiles.ts` (6 perfis de onboarding + `getItemIdsForStarterProfiles`), validados por `src/data/__tests__/ipcaCatalog.test.ts`. Próximas tarefas desbloqueadas: `T05` e `T06`.
