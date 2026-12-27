@@ -10,7 +10,7 @@ Este roadmap foi projetado especificamente para execução incremental por **mod
 
 | Fase | Foco | Tarefas | Status |
 | :---: | :--- | :---: | :---: |
-| **1** | Bootstrap Expo/Android, Tipagem e Catálogo de 72 Itens | `T01` – `T05` | Pendente |
+| **1** | Bootstrap Expo/Android, Tipagem e Catálogo de 72 Itens | `T01` – `T05` | Em andamento |
 | **2** | Domínio Puro e Motor Matemático (100% testado) | `T06` – `T08` | Pendente |
 | **3** | Banco de Dados Local SQLite (Offline-First) | `T09` – `T13` | Pendente |
 | **4** | Cliente API IBGE v3, Sincronização e Store Zustand | `T14` – `T16` | Pendente |
@@ -22,7 +22,7 @@ Este roadmap foi projetado especificamente para execução incremental por **mod
 
 ## Fase 1 — Bootstrap, Tipagem e Dados Estáticos
 
-### [ ] `T01` — Scaffold do Projeto Expo (Android + TypeScript + Expo Router + Jest)
+### [x] `T01` — Scaffold do Projeto Expo (Android + TypeScript + Expo Router + Jest)
 - **Dependências:** Nenhuma
 - **Spec de referência:** `GEMINI.md` (Seções 3 e 4)
 - **Arquivos a criar/configurar:** `package.json`, `tsconfig.json`, `app.json`, `babel.config.js`, `jest.config.js`, `.gitignore`, pastas vazias em `src/` e `app/`
@@ -520,4 +520,4 @@ Ideias mapeadas para versões futuras (`v1.1+`):
 
 > Formato sugerido: `- [YYYY-MM-DD] TXX concluída — observações curtas para a próxima tarefa.`
 
-*(Nenhuma tarefa executada ainda — começar por `T01`.)*
+- [2026-12-27] `T01` concluída — Expo SDK 58 (`expo@58.1.5`, `react@19.3.0`, `react-native@0.88.2`), `typescript@6.x` fixado por compatibilidade com `ts-jest`, alias `@/*` configurado apontando para `./src/*` em `tsconfig.json` (sem `baseUrl`, padrão TS 6) e `jest.config.js`. Próximas tarefas desbloqueadas: `T02` e `T05`.

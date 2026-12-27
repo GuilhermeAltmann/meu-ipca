@@ -1,0 +1,26 @@
+{
+  "expo": {
+    "name": "Meu IPCA",
+    "slug": "meu-ipca",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "meu-ipca",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "android": {
+      "package": "com.guilhermealtmann.meuipca",
+      "adaptiveIcon": {
+        "backgroundColor": "#1E40AF"
+      }
+    },
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      "expo-status-bar",
+      "expo-sharing"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
