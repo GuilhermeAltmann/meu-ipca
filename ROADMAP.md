@@ -11,7 +11,7 @@ Este roadmap foi projetado especificamente para execução incremental por **mod
 | Fase | Foco | Tarefas | Status |
 | :---: | :--- | :---: | :---: |
 | **1** | Bootstrap Expo/Android, Tipagem e Catálogo de 72 Itens | `T01` – `T05` | Concluída |
-| **2** | Domínio Puro e Motor Matemático (100% testado) | `T06` – `T08` | Em andamento |
+| **2** | Domínio Puro e Motor Matemático (100% testado) | `T06` – `T08` | Concluída |
 | **3** | Banco de Dados Local SQLite (Offline-First) | `T09` – `T13` | Pendente |
 | **4** | Cliente API IBGE v3, Sincronização e Store Zustand | `T14` – `T16` | Pendente |
 | **5** | Design System, Navegação e Onboarding (UF/Cidade + Cesta) | `T17` – `T21` | Pendente |
@@ -144,7 +144,7 @@ Este roadmap foi projetado especificamente para execução incremental por **mod
 
 ---
 
-### [ ] `T08` — Motor Matemático Parte 2: Acumulados Compostos (Ano/12M/3M/6M) e Série Histórica
+### [x] `T08` — Motor Matemático Parte 2: Acumulados Compostos (Ano/12M/3M/6M) e Série Histórica
 - **Dependências:** `T07`
 - **Spec de referência:** `docs/CALCULATION_SPEC.md` (Seções 4 e 7 — Caso G5)
 - **Arquivos a editar:** `src/domain/calculator.ts`, `src/domain/__tests__/calculator.test.ts`
@@ -527,3 +527,4 @@ Ideias mapeadas para versões futuras (`v1.1+`):
 - [2026-12-27] `T05` concluída (Fase 1 concluída!) — `src/utils/periods.ts`, `src/utils/formatters.ts` (independente de ICU, compatível com Hermes Android e Node) e `src/utils/ibgeParser.ts`, validados por `src/domain/__tests__/utils.test.ts`. Próxima fase desbloqueada: Fase 2 (`T06`, `T07`).
 - [2026-12-27] `T06` concluída — `src/domain/localityResolver.ts` (`resolveIpcaLocality`) implementado e validado com 6 testes cobrindo `N7` (`exact`/`state_proxy`), `N6` (`exact`/`state_proxy`), `national_fallback` e `national_manual`. Próxima tarefa desbloqueada: `T07`.
 - [2026-12-27] `T07` concluída — `src/domain/calculator.ts` (`getItemRawWeight`, `resolveItemMonthlyVariation`, `calculateMonthlyPersonalIpca`, helpers `buildPriceLogKey`/`buildIbgeVariationKey`) validado com os Golden Cases G1–G4 e casos de borda em `src/domain/__tests__/calculator.test.ts`. Próxima tarefa desbloqueada: `T08`.
+- [2026-12-27] `T08` concluída (Fase 2 concluída!) — `calculateAccumulatedRate` (composição geométrica) e `calculatePersonalSeries` (YTD + 12M pessoal/local/nacional) adicionados em `src/domain/calculator.ts` e validados com o Golden Case G5 (`2.5049%`) + testes de lacunas. Próxima fase desbloqueada: Fase 3 (`T09` — SQLite).

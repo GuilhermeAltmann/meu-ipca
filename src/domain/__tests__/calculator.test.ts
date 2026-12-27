@@ -1,6 +1,9 @@
+import { IPCA_GENERAL_CODE } from '@/data/ipcaGroups';
 import {
   buildIbgeVariationKey,
+  calculateAccumulatedRate,
   calculateMonthlyPersonalIpca,
+  calculatePersonalSeries,
   getItemRawWeight,
 } from '@/domain/calculator';
 import type { BasketItem, UserPriceLog } from '@/types/domain';
@@ -300,5 +303,87 @@ describe('calculator — monthly personal IPCA (T07)', () => {
     expect(
       singleMonth.itemResults.find((i) => i.basketItemId === 'custom_whey')?.source,
     ).toBe('unavailable');
+  });
+});
+
+describe('calculator — compound accumulation & series (T08)', () => {
+  it('Golden Case G5: geometric compound accumulation across 3 months with deflation', () => {
+    const result = calculateAccumulatedRate([1.0, -0.5, 2.0]);
+    expect(result.rate).toBeCloseTo(2.5049, 4);
+    expect(result.monthsIncluded).toBe(3);
+    expect(result.expectedMonths).toBe(3);
+    expect(result.isPartial).toBe(false);
+  });
+
+  it('handles null gaps and empty lists cleanly', () => {
+    const partial = calculateAccumulatedRate([1.0, null, 2.0]);
+    expect(partial.rate).toBeCloseTo(3.02, 4);
+    expect(partial.monthsIncluded).toBe(2);
+    expect(partial.expectedMonths).toBe(3);
+    expect(partial.isPartial).toBe(true);
+
+    const allNull = calculateAccumulatedRate([null, null]);
+    expect(allNull.rate).toBeNull();
+    expect(allNull.monthsIncluded).toBe(0);
+    expect(allNull.expectedMonths).toBe(2);
+    expect(allNull.isPartial).toBe(true);
+
+    const empty = calculateAccumulatedRate([]);
+    expect(empty.rate).toBeNull();
+    expect(empty.monthsIncluded).toBe(0);
+    expect(empty.expectedMonths).toBe(0);
+    expect(empty.isPartial).toBe(false);
+  });
+
+  it('computes monthly series, YTD, and 12M aggregates for personal vs official', () => {
+    const arroz = makeBasketItem({
+      id: 'arroz',
+      displayName: 'Arroz',
+      groupId: 1,
+      ibgeCode: '7173',
+      monthlySpendBrl: 100,
+    });
+
+    const periods = ['202512', '202601', '202602', '202603'];
+    const localIbge = new Map<string, number | null>([
+      [buildIbgeVariationKey('7173', '202512'), 1.0],
+      [buildIbgeVariationKey('7173', '202601'), 1.0],
+      [buildIbgeVariationKey('7173', '202602'), -0.5],
+      [buildIbgeVariationKey('7173', '202603'), 2.0],
+      [buildIbgeVariationKey(IPCA_GENERAL_CODE, '202512'), 0.5],
+      [buildIbgeVariationKey(IPCA_GENERAL_CODE, '202601'), 0.5],
+      [buildIbgeVariationKey(IPCA_GENERAL_CODE, '202602'), 0.5],
+      [buildIbgeVariationKey(IPCA_GENERAL_CODE, '202603'), 0.5],
+    ]);
+    const nationalIbge = new Map<string, number | null>([
+      [buildIbgeVariationKey(IPCA_GENERAL_CODE, '202512'), 0.4],
+      [buildIbgeVariationKey(IPCA_GENERAL_CODE, '202601'), 0.4],
+      [buildIbgeVariationKey(IPCA_GENERAL_CODE, '202602'), 0.4],
+      [buildIbgeVariationKey(IPCA_GENERAL_CODE, '202603'), 0.4],
+    ]);
+
+    const series = calculatePersonalSeries({
+      periods,
+      basketItems: [arroz],
+      weightMode: 'currency',
+      priceLogs: [],
+      ibgeLocalVariationsByKey: localIbge,
+      ibgeNationalVariationsByKey: nationalIbge,
+    });
+
+    expect(series.monthlyResults).toHaveLength(4);
+    // YTD covers 202601, 202602, 202603 -> matches Golden Case G5 (2.5049%)
+    expect(series.ytd.personal.rate).toBeCloseTo(2.5049, 4);
+    expect(series.ytd.personal.monthsIncluded).toBe(3);
+    expect(series.ytd.personal.isPartial).toBe(false);
+
+    // Official local YTD: (1.005^3 - 1) * 100 = 1.5075125
+    expect(series.ytd.officialLocal.rate).toBeCloseTo(1.5075, 4);
+    // Official national YTD: (1.004^3 - 1) * 100 = 1.2048064
+    expect(series.ytd.officialNational.rate).toBeCloseTo(1.2048, 4);
+
+    // last12Months over 4 periods: (1.01 * 1.01 * 0.995 * 1.02 - 1) * 100 = 3.529949
+    expect(series.last12Months.personal.rate).toBeCloseTo(3.5299, 4);
+    expect(series.last12Months.personal.monthsIncluded).toBe(4);
   });
 });

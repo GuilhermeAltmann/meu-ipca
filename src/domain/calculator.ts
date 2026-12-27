@@ -1,4 +1,6 @@
+import { IPCA_GENERAL_CODE } from '@/data/ipcaGroups';
 import type {
+  AccumulatedResult,
   BasketItem,
   GroupCalculationResult,
   ImportanceLevel,
@@ -9,7 +11,7 @@ import type {
   VariationSource,
   WeightMode,
 } from '@/types/domain';
-import { previousPeriod } from '@/utils/periods';
+import { getYtdPeriods, previousPeriod } from '@/utils/periods';
 
 const LEVEL_WEIGHTS: Readonly<Record<ImportanceLevel, number>> = {
   1: 1,
@@ -314,5 +316,136 @@ export function calculateMonthlyPersonalIpca(
     topVillains,
     topReliefs,
     groupResults,
+  };
+}
+
+export function calculateAccumulatedRate(
+  monthlyRates: readonly (number | null | undefined)[],
+): AccumulatedResult {
+  const expectedMonths = monthlyRates.length;
+  let product = 1;
+  let monthsIncluded = 0;
+
+  for (const rate of monthlyRates) {
+    if (rate === null || rate === undefined || !Number.isFinite(rate)) {
+      continue;
+    }
+    product *= 1 + rate / 100;
+    monthsIncluded += 1;
+  }
+
+  if (monthsIncluded === 0) {
+    return {
+      rate: null,
+      monthsIncluded: 0,
+      expectedMonths,
+      isPartial: expectedMonths > 0,
+    };
+  }
+
+  return {
+    rate: (product - 1) * 100,
+    monthsIncluded,
+    expectedMonths,
+    isPartial: monthsIncluded < expectedMonths,
+  };
+}
+
+export interface CalculatePersonalSeriesParams {
+  periods: readonly string[];
+  basketItems: readonly BasketItem[];
+  weightMode: WeightMode;
+  priceLogs: readonly UserPriceLog[];
+  /** Map keyed by `${c315Code}_${period}` -> monthly variation (variable 63) or null */
+  ibgeLocalVariationsByKey: ReadonlyMap<string, number | null>;
+  /** Optional map keyed by `${c315Code}_${period}` for national (N1) general index */
+  ibgeNationalVariationsByKey?: ReadonlyMap<string, number | null>;
+}
+
+export interface PersonalSeriesAggregation {
+  monthlyResults: MonthlyCalculationResult[];
+  ytd: {
+    personal: AccumulatedResult;
+    officialLocal: AccumulatedResult;
+    officialNational: AccumulatedResult;
+  };
+  last12Months: {
+    personal: AccumulatedResult;
+    officialLocal: AccumulatedResult;
+    officialNational: AccumulatedResult;
+  };
+}
+
+export function calculatePersonalSeries(
+  params: CalculatePersonalSeriesParams,
+): PersonalSeriesAggregation {
+  const {
+    periods,
+    basketItems,
+    weightMode,
+    priceLogs,
+    ibgeLocalVariationsByKey,
+    ibgeNationalVariationsByKey,
+  } = params;
+
+  const monthlyResults = periods.map((period) => {
+    const officialLocalRate =
+      ibgeLocalVariationsByKey.get(
+        buildIbgeVariationKey(IPCA_GENERAL_CODE, period),
+      ) ?? null;
+
+    const officialNationalRate =
+      ibgeNationalVariationsByKey?.get(
+        buildIbgeVariationKey(IPCA_GENERAL_CODE, period),
+      ) ?? null;
+
+    return calculateMonthlyPersonalIpca({
+      period,
+      basketItems,
+      weightMode,
+      priceLogs,
+      ibgeLocalVariationsByKey,
+      officialLocalRate,
+      officialNationalRate,
+    });
+  });
+
+  const byPeriod = new Map(monthlyResults.map((res) => [res.period, res]));
+  const endPeriod = periods[periods.length - 1];
+
+  const ytdPeriods = endPeriod ? getYtdPeriods(endPeriod) : [];
+  const ytdPersonal = calculateAccumulatedRate(
+    ytdPeriods.map((p) => byPeriod.get(p)?.personalRate ?? null),
+  );
+  const ytdOfficialLocal = calculateAccumulatedRate(
+    ytdPeriods.map((p) => byPeriod.get(p)?.officialLocalRate ?? null),
+  );
+  const ytdOfficialNational = calculateAccumulatedRate(
+    ytdPeriods.map((p) => byPeriod.get(p)?.officialNationalRate ?? null),
+  );
+
+  const last12Slice = monthlyResults.slice(-12);
+  const last12Personal = calculateAccumulatedRate(
+    last12Slice.map((r) => r.personalRate),
+  );
+  const last12OfficialLocal = calculateAccumulatedRate(
+    last12Slice.map((r) => r.officialLocalRate),
+  );
+  const last12OfficialNational = calculateAccumulatedRate(
+    last12Slice.map((r) => r.officialNationalRate),
+  );
+
+  return {
+    monthlyResults,
+    ytd: {
+      personal: ytdPersonal,
+      officialLocal: ytdOfficialLocal,
+      officialNational: ytdOfficialNational,
+    },
+    last12Months: {
+      personal: last12Personal,
+      officialLocal: last12OfficialLocal,
+      officialNational: last12OfficialNational,
+    },
   };
 }
