@@ -15,7 +15,7 @@ Este roadmap foi projetado especificamente para execução incremental por **mod
 | **3** | Banco de Dados Local SQLite (Offline-First) | `T09` – `T13` | Concluída |
 | **4** | Cliente API IBGE v3, Sincronização e Store Zustand | `T14` – `T16` | Concluída |
 | **5** | Design System, Navegação e Onboarding (UF/Cidade + Cesta) | `T17` – `T21` | Concluída |
-| **6** | Telas Principais (Dashboard, Cesta, Catálogo, Preços, Histórico) | `T22` – `T27` | Pendente |
+| **6** | Telas Principais (Dashboard, Cesta, Catálogo, Preços, Histórico) | `T22` – `T27` | Em andamento |
 | **7** | Backup JSON, Ajustes, Polimento Android e Release MVP | `T28` – `T30` | Pendente |
 
 ---
@@ -363,7 +363,7 @@ Este roadmap foi projetado especificamente para execução incremental por **mod
 
 ## Fase 6 — Telas Principais do MVP Android
 
-### [ ] `T22` — Componentes de Domínio e Gráficos SVG Leves
+### [x] `T22` — Componentes de Domínio e Gráficos SVG Leves
 - **Dependências:** `T17`
 - **Spec de referência:** `docs/UI_ARCHITECTURE.md` (Seção 3.2)
 - **Arquivos a criar:** `src/components/domain/PeriodSelector.tsx`, `src/components/charts/GroupImpactBars.tsx`, `src/components/charts/LineComparisonChart.tsx`
@@ -377,7 +377,7 @@ Este roadmap foi projetado especificamente para execução incremental por **mod
 
 ---
 
-### [ ] `T23` — Aba 1: Dashboard (Meu IPCA vs Oficial + Vilões e Alívios)
+### [x] `T23` — Aba 1: Dashboard (Meu IPCA vs Oficial + Vilões e Alívios)
 - **Dependências:** `T16`, `T22`
 - **Spec de referência:** `docs/UI_ARCHITECTURE.md` (Seções 3.2 e 4)
 - **Arquivos a criar:** `app/(tabs)/index.tsx`
@@ -539,3 +539,4 @@ Ideias mapeadas para versões futuras (`v1.1+`):
 - [2026-12-27] `T17` concluída — `src/theme/tokens.ts` (`colors`, `spacing`, `radius`, `typography` com `tabular-nums`) e 6 componentes base em `src/components/ui/` (`Card`, `Button`, `InflationBadge` com semântica `+` vermelho / `-` verde, `SearchInput`, `EmptyState`, `OfflineBanner`). Próxima tarefa desbloqueada: `T18` (Root Layout + Gate de Onboarding + Abas).
 - [2026-12-27] `T18` concluída — `app/_layout.tsx` (SafeAreaProvider, `hydrateApp()`, gate `/onboarding` <-> `/(tabs)`, sync automático em background e rotas `catalog` modal + `item/[id]`), `app/onboarding/_layout.tsx` e `app/(tabs)/_layout.tsx` (4 abas: Resumo, Cesta, Histórico, Ajustes). Próxima tarefa desbloqueada: `T19` (Onboarding Passo 1: UF e Cidade).
 - [2026-12-27] `T19`–`T21` concluídas (Fase 5 concluída!) — Fluxo completo de onboarding implementado em `app/onboarding/index.tsx` (27 UFs + busca de cidades offline/online + cartão `resolveIpcaLocality`), `app/onboarding/basket.tsx` (6 perfis rápidos + busca + filtro por grupo + 72 itens) e `app/onboarding/weights.tsx` (modo R$/mês com `decimal-pad` ou Baixo/Médio/Alto + percentual ao vivo + `saveOnboarding` e sync não-bloqueante). Próxima fase desbloqueada: Fase 6 (`T22` — Componentes de domínio e gráficos SVG).
+- [2026-12-27] `T22`–`T23` concluídas — `PeriodSelector`, `GroupImpactBars`, `LineComparisonChart` (SVG seguro para 0/1/12 pontos) e Aba 1 Dashboard (`app/(tabs)/index.tsx`) com Hero Card, comparativo regional/Brasil, Top 5 Vilões/Alívios, impacto por grupo e os 4 estados obrigatórios. Próximas tarefas: `T24`–`T27`.
