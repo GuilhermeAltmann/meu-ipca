@@ -304,7 +304,7 @@ Este roadmap foi projetado especificamente para execução incremental por **mod
 
 ---
 
-### [ ] `T18` — Root Layout, Gate de Onboarding e Navegação por Abas
+### [x] `T18` — Root Layout, Gate de Onboarding e Navegação por Abas
 - **Dependências:** `T16`, `T17`
 - **Spec de referência:** `docs/UI_ARCHITECTURE.md` (Seção 1)
 - **Arquivos a criar:** `app/_layout.tsx`, `app/onboarding/_layout.tsx`, `app/(tabs)/_layout.tsx`
@@ -537,3 +537,4 @@ Ideias mapeadas para versões futuras (`v1.1+`):
 - [2026-12-27] `T15` concluída — `src/services/syncService.ts` (`syncIpcaDataForProfile` com TTL 24h, checagem de novos códigos `c315` e fallback gracioso offline + `ensureMunicipalitiesForUf` com cache SQLite e fallback `OFFLINE_FALLBACK_CITIES_BY_UF`), validado em `src/services/__tests__/syncService.test.ts`. Próxima tarefa desbloqueada: `T16` (`useAppStore.ts`).
 - [2026-12-27] `T16` concluída (Fase 4 concluída!) — `src/store/useAppStore.ts` implementado conectando todos os repositórios SQLite, `syncService`, `calculator.ts` (recálculo síncrono em cada mutação) e estado de rascunho `onboardingDraft` para os 3 passos do onboarding. Próxima fase desbloqueada: Fase 5 (`T17` — Design System e componentes UI base).
 - [2026-12-27] `T17` concluída — `src/theme/tokens.ts` (`colors`, `spacing`, `radius`, `typography` com `tabular-nums`) e 6 componentes base em `src/components/ui/` (`Card`, `Button`, `InflationBadge` com semântica `+` vermelho / `-` verde, `SearchInput`, `EmptyState`, `OfflineBanner`). Próxima tarefa desbloqueada: `T18` (Root Layout + Gate de Onboarding + Abas).
+- [2026-12-27] `T18` concluída — `app/_layout.tsx` (SafeAreaProvider, `hydrateApp()`, gate `/onboarding` <-> `/(tabs)`, sync automático em background e rotas `catalog` modal + `item/[id]`), `app/onboarding/_layout.tsx` e `app/(tabs)/_layout.tsx` (4 abas: Resumo, Cesta, Histórico, Ajustes). Próxima tarefa desbloqueada: `T19` (Onboarding Passo 1: UF e Cidade).
