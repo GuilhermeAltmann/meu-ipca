@@ -13,7 +13,7 @@ Este roadmap foi projetado especificamente para execução incremental por **mod
 | **1** | Bootstrap Expo/Android, Tipagem e Catálogo de 72 Itens | `T01` – `T05` | Concluída |
 | **2** | Domínio Puro e Motor Matemático (100% testado) | `T06` – `T08` | Concluída |
 | **3** | Banco de Dados Local SQLite (Offline-First) | `T09` – `T13` | Concluída |
-| **4** | Cliente API IBGE v3, Sincronização e Store Zustand | `T14` – `T16` | Pendente |
+| **4** | Cliente API IBGE v3, Sincronização e Store Zustand | `T14` – `T16` | Em andamento |
 | **5** | Design System, Navegação e Onboarding (UF/Cidade + Cesta) | `T17` – `T21` | Pendente |
 | **6** | Telas Principais (Dashboard, Cesta, Catálogo, Preços, Histórico) | `T22` – `T27` | Pendente |
 | **7** | Backup JSON, Ajustes, Polimento Android e Release MVP | `T28` – `T30` | Pendente |
@@ -232,7 +232,7 @@ Este roadmap foi projetado especificamente para execução incremental por **mod
 
 ## Fase 4 — Integração API Oficial IBGE & Sincronização
 
-### [ ] `T14` — Cliente HTTP IBGE (Agregados v3 Tabela 7060 + Localidades v1)
+### [x] `T14` — Cliente HTTP IBGE (Agregados v3 Tabela 7060 + Localidades v1)
 - **Dependências:** `T02`, `T05`
 - **Spec de referência:** `docs/IBGE_API_AND_CATALOG.md` (Seção 1)
 - **Arquivos a criar:** `src/services/ibgeApi.ts`, `src/services/__tests__/ibgeApi.test.ts`
@@ -533,3 +533,4 @@ Ideias mapeadas para versões futuras (`v1.1+`):
 - [2026-12-27] `T11` concluída — `src/db/repositories/basketRepository.ts` implementado com todas as operações CRUD da cesta (`getAllBasketItems`, `getActiveBasketItems`, `getBasketItemById`, `upsertBasketItems`, `addCatalogItemToBasket` com `ON CONFLICT(catalog_item_id)` reativando itens pausados, `addCustomItemToBasket`, `updateBasketItemWeights`, `setBasketItemActive`, `deleteBasketItem`). Próxima tarefa: `T12`.
 - [2026-12-27] `T12` concluída — `src/db/repositories/priceLogRepository.ts` implementado (`getAllPriceLogs`, `getPriceLogsForItem`, `getPriceLogsByPeriods`, `upsertPriceLog`, `upsertPriceLogs`, `deletePriceLog`) com validação de período `YYYYMM` e `priceBrl > 0`. Próxima tarefa: `T13`.
 - [2026-12-27] `T13` concluída (Fase 3 concluída!) — `src/db/repositories/ibgeCacheRepository.ts` (`saveIbgeObservations` em transação única, `getIbgeObservations`, `getLatestAvailableCachedPeriod`, `getAvailableCachedPeriods`, `clearIbgeCache`) e `src/db/repositories/syncRepository.ts` (`getSyncMetadata`, `upsertSyncMetadata`, `deleteSyncMetadata`, `clearSyncMetadata`) implementados. Próxima fase desbloqueada: Fase 4 (`T14` — Cliente HTTP IBGE v3).
+- [2026-12-27] `T14` concluída — `src/services/ibgeApi.ts` (`fetchAvailableIpcaPeriods`, `fetchIpcaMonthlyVariations`, `fetchIpcaOfficialSummary`, `fetchMunicipalitiesByUf`, `IbgeApiError`) usando exclusivamente API v3 de Agregados (`7060`) + Localidades v1 com timeout via `AbortController` (15s), validado 100% offline em `src/services/__tests__/ibgeApi.test.ts`. Próxima tarefa desbloqueada: `T15`.
