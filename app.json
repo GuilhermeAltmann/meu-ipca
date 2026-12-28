@@ -7,8 +7,15 @@
     "scheme": "meu-ipca",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
+    "splash": {
+      "backgroundColor": "#F8FAFC"
+    },
     "android": {
       "package": "com.guilhermealtmann.meuipca",
+      "edgeToEdgeEnabled": true,
+      "permissions": [
+        "android.permission.INTERNET"
+      ],
       "adaptiveIcon": {
         "backgroundColor": "#1E40AF"
       }

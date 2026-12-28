@@ -16,7 +16,7 @@ Este roadmap foi projetado especificamente para execução incremental por **mod
 | **4** | Cliente API IBGE v3, Sincronização e Store Zustand | `T14` – `T16` | Concluída |
 | **5** | Design System, Navegação e Onboarding (UF/Cidade + Cesta) | `T17` – `T21` | Concluída |
 | **6** | Telas Principais (Dashboard, Cesta, Catálogo, Preços, Histórico) | `T22` – `T27` | Concluída |
-| **7** | Backup JSON, Ajustes, Polimento Android e Release MVP | `T28` – `T30` | Pendente |
+| **7** | Backup JSON, Ajustes, Polimento Android e Release MVP | `T28` – `T30` | Concluída |
 
 ---
 
@@ -456,7 +456,7 @@ Este roadmap foi projetado especificamente para execução incremental por **mod
 
 ## Fase 7 — Backup Local, Ajustes, Polimento Android e Release
 
-### [ ] `T28` — Serviço de Exportação e Importação de Backup JSON Local
+### [x] `T28` — Serviço de Exportação e Importação de Backup JSON Local
 - **Dependências:** `T10`, `T11`, `T12`
 - **Spec de referência:** `docs/DATABASE_SCHEMA.md` (Seção 4)
 - **Arquivos a criar:** `src/services/backupService.ts`, `src/services/__tests__/backupService.test.ts`
@@ -471,7 +471,7 @@ Este roadmap foi projetado especificamente para execução incremental por **mod
 
 ---
 
-### [ ] `T29` — Aba 4: Ajustes (Localidade, Sincronização, Backup e Sobre)
+### [x] `T29` — Aba 4: Ajustes (Localidade, Sincronização, Backup e Sobre)
 - **Dependências:** `T16`, `T19`, `T28`
 - **Spec de referência:** `docs/UI_ARCHITECTURE.md` (Seção 1)
 - **Arquivos a criar:** `app/(tabs)/settings.tsx`
@@ -487,7 +487,7 @@ Este roadmap foi projetado especificamente para execução incremental por **mod
 
 ---
 
-### [ ] `T30` — Polimento Android, Acessibilidade e Checklist Final de Release MVP
+### [x] `T30` — Polimento Android, Acessibilidade e Checklist Final de Release MVP
 - **Dependências:** `T23` – `T29`
 - **Spec de referência:** `GEMINI.md`, `docs/UI_ARCHITECTURE.md`
 - **Arquivos a revisar/ajustar:** `app.json`, telas em `app/`, `README.md`
@@ -541,3 +541,4 @@ Ideias mapeadas para versões futuras (`v1.1+`):
 - [2026-12-27] `T19`–`T21` concluídas (Fase 5 concluída!) — Fluxo completo de onboarding implementado em `app/onboarding/index.tsx` (27 UFs + busca de cidades offline/online + cartão `resolveIpcaLocality`), `app/onboarding/basket.tsx` (6 perfis rápidos + busca + filtro por grupo + 72 itens) e `app/onboarding/weights.tsx` (modo R$/mês com `decimal-pad` ou Baixo/Médio/Alto + percentual ao vivo + `saveOnboarding` e sync não-bloqueante). Próxima fase desbloqueada: Fase 6 (`T22` — Componentes de domínio e gráficos SVG).
 - [2026-12-27] `T22`–`T23` concluídas — `PeriodSelector`, `GroupImpactBars`, `LineComparisonChart` (SVG seguro para 0/1/12 pontos) e Aba 1 Dashboard (`app/(tabs)/index.tsx`) com Hero Card, comparativo regional/Brasil, Top 5 Vilões/Alívios, impacto por grupo e os 4 estados obrigatórios. Próximas tarefas: `T24`–`T27`.
 - [2026-12-27] `T24`–`T27` concluídas (Fase 6 concluída!) — Implementados `BasketItemRow` + Aba Cesta (`app/(tabs)/basket.tsx`), Modal Catálogo com 72 itens + criação de item personalizado (`app/catalog.tsx`), `PriceLogModal` + Detalhe do Item híbrido (`app/item/[id].tsx`) e Aba Histórico 12M (`app/(tabs)/history.tsx`). Próxima e última fase: Fase 7 (`T28`–`T30`).
+- [2026-12-27] `T28`–`T30` concluídas (**MVP v1.0 100% concluído!**) — `src/services/backupService.ts` (API moderna `expo-file-system` `File`/`Paths` + validação estrita + restore transacional) + testes em `backupService.test.ts`, Aba Ajustes (`app/(tabs)/settings.tsx`), e polimento Android em `app.json` (permissão mínima `INTERNET`, `edgeToEdgeEnabled`, `splash`). Auditoria final aprovada: `npx tsc --noEmit` (0 erros), `npm test` (47/47 testes em 10 suítes offline), zero `any`, zero `apisidra` legado e zero `db.transaction` legado.
