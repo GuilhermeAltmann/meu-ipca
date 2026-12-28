@@ -14,7 +14,7 @@ Este roadmap foi projetado especificamente para execução incremental por **mod
 | **2** | Domínio Puro e Motor Matemático (100% testado) | `T06` – `T08` | Concluída |
 | **3** | Banco de Dados Local SQLite (Offline-First) | `T09` – `T13` | Concluída |
 | **4** | Cliente API IBGE v3, Sincronização e Store Zustand | `T14` – `T16` | Concluída |
-| **5** | Design System, Navegação e Onboarding (UF/Cidade + Cesta) | `T17` – `T21` | Em andamento |
+| **5** | Design System, Navegação e Onboarding (UF/Cidade + Cesta) | `T17` – `T21` | Concluída |
 | **6** | Telas Principais (Dashboard, Cesta, Catálogo, Preços, Histórico) | `T22` – `T27` | Pendente |
 | **7** | Backup JSON, Ajustes, Polimento Android e Release MVP | `T28` – `T30` | Pendente |
 
@@ -318,7 +318,7 @@ Este roadmap foi projetado especificamente para execução incremental por **mod
 
 ---
 
-### [ ] `T19` — Onboarding Passo 1: Seleção de Estado (UF) e Cidade
+### [x] `T19` — Onboarding Passo 1: Seleção de Estado (UF) e Cidade
 - **Dependências:** `T15`, `T18`
 - **Spec de referência:** `docs/UI_ARCHITECTURE.md` (Seção 3.1), `docs/IBGE_API_AND_CATALOG.md` (Seção 2)
 - **Arquivos a criar:** `app/onboarding/index.tsx`
@@ -332,7 +332,7 @@ Este roadmap foi projetado especificamente para execução incremental por **mod
 
 ---
 
-### [ ] `T20` — Onboarding Passo 2: Perfis Rápidos e Seleção dos 72 Itens
+### [x] `T20` — Onboarding Passo 2: Perfis Rápidos e Seleção dos 72 Itens
 - **Dependências:** `T04`, `T19`
 - **Spec de referência:** `docs/IBGE_API_AND_CATALOG.md` (Seções 4 e 5)
 - **Arquivos a criar:** `app/onboarding/basket.tsx`
@@ -346,7 +346,7 @@ Este roadmap foi projetado especificamente para execução incremental por **mod
 
 ---
 
-### [ ] `T21` — Onboarding Passo 3: Pesos (R$/mês ou Baixo/Médio/Alto) e Conclusão
+### [x] `T21` — Onboarding Passo 3: Pesos (R$/mês ou Baixo/Médio/Alto) e Conclusão
 - **Dependências:** `T20`
 - **Spec de referência:** `docs/CALCULATION_SPEC.md` (Seção 1)
 - **Arquivos a criar:** `app/onboarding/weights.tsx`
@@ -538,3 +538,4 @@ Ideias mapeadas para versões futuras (`v1.1+`):
 - [2026-12-27] `T16` concluída (Fase 4 concluída!) — `src/store/useAppStore.ts` implementado conectando todos os repositórios SQLite, `syncService`, `calculator.ts` (recálculo síncrono em cada mutação) e estado de rascunho `onboardingDraft` para os 3 passos do onboarding. Próxima fase desbloqueada: Fase 5 (`T17` — Design System e componentes UI base).
 - [2026-12-27] `T17` concluída — `src/theme/tokens.ts` (`colors`, `spacing`, `radius`, `typography` com `tabular-nums`) e 6 componentes base em `src/components/ui/` (`Card`, `Button`, `InflationBadge` com semântica `+` vermelho / `-` verde, `SearchInput`, `EmptyState`, `OfflineBanner`). Próxima tarefa desbloqueada: `T18` (Root Layout + Gate de Onboarding + Abas).
 - [2026-12-27] `T18` concluída — `app/_layout.tsx` (SafeAreaProvider, `hydrateApp()`, gate `/onboarding` <-> `/(tabs)`, sync automático em background e rotas `catalog` modal + `item/[id]`), `app/onboarding/_layout.tsx` e `app/(tabs)/_layout.tsx` (4 abas: Resumo, Cesta, Histórico, Ajustes). Próxima tarefa desbloqueada: `T19` (Onboarding Passo 1: UF e Cidade).
+- [2026-12-27] `T19`–`T21` concluídas (Fase 5 concluída!) — Fluxo completo de onboarding implementado em `app/onboarding/index.tsx` (27 UFs + busca de cidades offline/online + cartão `resolveIpcaLocality`), `app/onboarding/basket.tsx` (6 perfis rápidos + busca + filtro por grupo + 72 itens) e `app/onboarding/weights.tsx` (modo R$/mês com `decimal-pad` ou Baixo/Médio/Alto + percentual ao vivo + `saveOnboarding` e sync não-bloqueante). Próxima fase desbloqueada: Fase 6 (`T22` — Componentes de domínio e gráficos SVG).
