@@ -249,7 +249,7 @@ Este roadmap foi projetado especificamente para execução incremental por **mod
 
 ---
 
-### [ ] `T15` — Serviço de Sincronização Offline-First (`syncService.ts`)
+### [x] `T15` — Serviço de Sincronização Offline-First (`syncService.ts`)
 - **Dependências:** `T10`, `T11`, `T13`, `T14`
 - **Spec de referência:** `docs/DATABASE_SCHEMA.md` (Seção 4)
 - **Arquivos a criar:** `src/services/syncService.ts`, `src/services/__tests__/syncService.test.ts`
@@ -534,3 +534,4 @@ Ideias mapeadas para versões futuras (`v1.1+`):
 - [2026-12-27] `T12` concluída — `src/db/repositories/priceLogRepository.ts` implementado (`getAllPriceLogs`, `getPriceLogsForItem`, `getPriceLogsByPeriods`, `upsertPriceLog`, `upsertPriceLogs`, `deletePriceLog`) com validação de período `YYYYMM` e `priceBrl > 0`. Próxima tarefa: `T13`.
 - [2026-12-27] `T13` concluída (Fase 3 concluída!) — `src/db/repositories/ibgeCacheRepository.ts` (`saveIbgeObservations` em transação única, `getIbgeObservations`, `getLatestAvailableCachedPeriod`, `getAvailableCachedPeriods`, `clearIbgeCache`) e `src/db/repositories/syncRepository.ts` (`getSyncMetadata`, `upsertSyncMetadata`, `deleteSyncMetadata`, `clearSyncMetadata`) implementados. Próxima fase desbloqueada: Fase 4 (`T14` — Cliente HTTP IBGE v3).
 - [2026-12-27] `T14` concluída — `src/services/ibgeApi.ts` (`fetchAvailableIpcaPeriods`, `fetchIpcaMonthlyVariations`, `fetchIpcaOfficialSummary`, `fetchMunicipalitiesByUf`, `IbgeApiError`) usando exclusivamente API v3 de Agregados (`7060`) + Localidades v1 com timeout via `AbortController` (15s), validado 100% offline em `src/services/__tests__/ibgeApi.test.ts`. Próxima tarefa desbloqueada: `T15`.
+- [2026-12-27] `T15` concluída — `src/services/syncService.ts` (`syncIpcaDataForProfile` com TTL 24h, checagem de novos códigos `c315` e fallback gracioso offline + `ensureMunicipalitiesForUf` com cache SQLite e fallback `OFFLINE_FALLBACK_CITIES_BY_UF`), validado em `src/services/__tests__/syncService.test.ts`. Próxima tarefa desbloqueada: `T16` (`useAppStore.ts`).
