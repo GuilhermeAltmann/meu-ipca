@@ -15,7 +15,7 @@ Este roadmap foi projetado especificamente para execução incremental por **mod
 | **3** | Banco de Dados Local SQLite (Offline-First) | `T09` – `T13` | Concluída |
 | **4** | Cliente API IBGE v3, Sincronização e Store Zustand | `T14` – `T16` | Concluída |
 | **5** | Design System, Navegação e Onboarding (UF/Cidade + Cesta) | `T17` – `T21` | Concluída |
-| **6** | Telas Principais (Dashboard, Cesta, Catálogo, Preços, Histórico) | `T22` – `T27` | Em andamento |
+| **6** | Telas Principais (Dashboard, Cesta, Catálogo, Preços, Histórico) | `T22` – `T27` | Concluída |
 | **7** | Backup JSON, Ajustes, Polimento Android e Release MVP | `T28` – `T30` | Pendente |
 
 ---
@@ -394,7 +394,7 @@ Este roadmap foi projetado especificamente para execução incremental por **mod
 
 ---
 
-### [ ] `T24` — Aba 2: Minha Cesta e Gerenciamento de Pesos
+### [x] `T24` — Aba 2: Minha Cesta e Gerenciamento de Pesos
 - **Dependências:** `T16`, `T17`
 - **Spec de referência:** `docs/UI_ARCHITECTURE.md` (Seção 3.3)
 - **Arquivos a criar:** `src/components/domain/BasketItemRow.tsx`, `app/(tabs)/basket.tsx`
@@ -409,7 +409,7 @@ Este roadmap foi projetado especificamente para execução incremental por **mod
 
 ---
 
-### [ ] `T25` — Modal do Catálogo Completo (72 Itens + Criar Item Customizado)
+### [x] `T25` — Modal do Catálogo Completo (72 Itens + Criar Item Customizado)
 - **Dependências:** `T04`, `T16`, `T17`
 - **Spec de referência:** `docs/IBGE_API_AND_CATALOG.md` (Seção 4)
 - **Arquivos a criar:** `app/catalog.tsx`
@@ -424,7 +424,7 @@ Este roadmap foi projetado especificamente para execução incremental por **mod
 
 ---
 
-### [ ] `T26` — Tela de Detalhe do Item & Lançamento de Preço Próprio (Modo Híbrido)
+### [x] `T26` — Tela de Detalhe do Item & Lançamento de Preço Próprio (Modo Híbrido)
 - **Dependências:** `T16`, `T17`
 - **Spec de referência:** `docs/UI_ARCHITECTURE.md` (Seção 3.4), `docs/CALCULATION_SPEC.md` (Seção 2)
 - **Arquivos a criar:** `src/components/domain/PriceLogModal.tsx`, `app/item/[id].tsx`
@@ -440,7 +440,7 @@ Este roadmap foi projetado especificamente para execução incremental por **mod
 
 ---
 
-### [ ] `T27` — Aba 3: Histórico e Evolução 12 Meses
+### [x] `T27` — Aba 3: Histórico e Evolução 12 Meses
 - **Dependências:** `T16`, `T22`
 - **Spec de referência:** `docs/UI_ARCHITECTURE.md` (Seção 1)
 - **Arquivos a criar:** `app/(tabs)/history.tsx`
@@ -540,3 +540,4 @@ Ideias mapeadas para versões futuras (`v1.1+`):
 - [2026-12-27] `T18` concluída — `app/_layout.tsx` (SafeAreaProvider, `hydrateApp()`, gate `/onboarding` <-> `/(tabs)`, sync automático em background e rotas `catalog` modal + `item/[id]`), `app/onboarding/_layout.tsx` e `app/(tabs)/_layout.tsx` (4 abas: Resumo, Cesta, Histórico, Ajustes). Próxima tarefa desbloqueada: `T19` (Onboarding Passo 1: UF e Cidade).
 - [2026-12-27] `T19`–`T21` concluídas (Fase 5 concluída!) — Fluxo completo de onboarding implementado em `app/onboarding/index.tsx` (27 UFs + busca de cidades offline/online + cartão `resolveIpcaLocality`), `app/onboarding/basket.tsx` (6 perfis rápidos + busca + filtro por grupo + 72 itens) e `app/onboarding/weights.tsx` (modo R$/mês com `decimal-pad` ou Baixo/Médio/Alto + percentual ao vivo + `saveOnboarding` e sync não-bloqueante). Próxima fase desbloqueada: Fase 6 (`T22` — Componentes de domínio e gráficos SVG).
 - [2026-12-27] `T22`–`T23` concluídas — `PeriodSelector`, `GroupImpactBars`, `LineComparisonChart` (SVG seguro para 0/1/12 pontos) e Aba 1 Dashboard (`app/(tabs)/index.tsx`) com Hero Card, comparativo regional/Brasil, Top 5 Vilões/Alívios, impacto por grupo e os 4 estados obrigatórios. Próximas tarefas: `T24`–`T27`.
+- [2026-12-27] `T24`–`T27` concluídas (Fase 6 concluída!) — Implementados `BasketItemRow` + Aba Cesta (`app/(tabs)/basket.tsx`), Modal Catálogo com 72 itens + criação de item personalizado (`app/catalog.tsx`), `PriceLogModal` + Detalhe do Item híbrido (`app/item/[id].tsx`) e Aba Histórico 12M (`app/(tabs)/history.tsx`). Próxima e última fase: Fase 7 (`T28`–`T30`).
