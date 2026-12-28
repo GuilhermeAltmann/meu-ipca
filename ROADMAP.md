@@ -13,7 +13,7 @@ Este roadmap foi projetado especificamente para execução incremental por **mod
 | **1** | Bootstrap Expo/Android, Tipagem e Catálogo de 72 Itens | `T01` – `T05` | Concluída |
 | **2** | Domínio Puro e Motor Matemático (100% testado) | `T06` – `T08` | Concluída |
 | **3** | Banco de Dados Local SQLite (Offline-First) | `T09` – `T13` | Concluída |
-| **4** | Cliente API IBGE v3, Sincronização e Store Zustand | `T14` – `T16` | Em andamento |
+| **4** | Cliente API IBGE v3, Sincronização e Store Zustand | `T14` – `T16` | Concluída |
 | **5** | Design System, Navegação e Onboarding (UF/Cidade + Cesta) | `T17` – `T21` | Pendente |
 | **6** | Telas Principais (Dashboard, Cesta, Catálogo, Preços, Histórico) | `T22` – `T27` | Pendente |
 | **7** | Backup JSON, Ajustes, Polimento Android e Release MVP | `T28` – `T30` | Pendente |
@@ -266,7 +266,7 @@ Este roadmap foi projetado especificamente para execução incremental por **mod
 
 ---
 
-### [ ] `T16` — Store Global Zustand (`useAppStore.ts`)
+### [x] `T16` — Store Global Zustand (`useAppStore.ts`)
 - **Dependências:** `T06`, `T08`, `T10`, `T11`, `T12`, `T13`, `T15`
 - **Spec de referência:** `GEMINI.md` (Seções 3 e 5)
 - **Arquivos a criar:** `src/store/useAppStore.ts`
@@ -535,3 +535,4 @@ Ideias mapeadas para versões futuras (`v1.1+`):
 - [2026-12-27] `T13` concluída (Fase 3 concluída!) — `src/db/repositories/ibgeCacheRepository.ts` (`saveIbgeObservations` em transação única, `getIbgeObservations`, `getLatestAvailableCachedPeriod`, `getAvailableCachedPeriods`, `clearIbgeCache`) e `src/db/repositories/syncRepository.ts` (`getSyncMetadata`, `upsertSyncMetadata`, `deleteSyncMetadata`, `clearSyncMetadata`) implementados. Próxima fase desbloqueada: Fase 4 (`T14` — Cliente HTTP IBGE v3).
 - [2026-12-27] `T14` concluída — `src/services/ibgeApi.ts` (`fetchAvailableIpcaPeriods`, `fetchIpcaMonthlyVariations`, `fetchIpcaOfficialSummary`, `fetchMunicipalitiesByUf`, `IbgeApiError`) usando exclusivamente API v3 de Agregados (`7060`) + Localidades v1 com timeout via `AbortController` (15s), validado 100% offline em `src/services/__tests__/ibgeApi.test.ts`. Próxima tarefa desbloqueada: `T15`.
 - [2026-12-27] `T15` concluída — `src/services/syncService.ts` (`syncIpcaDataForProfile` com TTL 24h, checagem de novos códigos `c315` e fallback gracioso offline + `ensureMunicipalitiesForUf` com cache SQLite e fallback `OFFLINE_FALLBACK_CITIES_BY_UF`), validado em `src/services/__tests__/syncService.test.ts`. Próxima tarefa desbloqueada: `T16` (`useAppStore.ts`).
+- [2026-12-27] `T16` concluída (Fase 4 concluída!) — `src/store/useAppStore.ts` implementado conectando todos os repositórios SQLite, `syncService`, `calculator.ts` (recálculo síncrono em cada mutação) e estado de rascunho `onboardingDraft` para os 3 passos do onboarding. Próxima fase desbloqueada: Fase 5 (`T17` — Design System e componentes UI base).
